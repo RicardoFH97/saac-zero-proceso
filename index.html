@@ -77,6 +77,25 @@ td.ind{color:var(--gris);white-space:nowrap}
   .barra{padding:16px;flex-wrap:wrap;gap:12px}
   .contenido{padding:16px 16px 32px}
 }
+/* Inicio */
+.vista{display:grid;gap:18px}.vista>*{min-width:0}
+.objetivo{background:var(--oscuro);color:#fff;border-radius:14px;padding:30px 32px;border-left:6px solid var(--rojo)}
+.objetivo h2{color:rgba(255,255,255,.75);font-size:14px;font-weight:700}
+.objetivo p{margin:8px 0 22px;font:700 21px/1.42 var(--tit);max-width:62ch;text-wrap:pretty}
+.boton{display:inline-block;background:var(--rojo);color:#fff;font:700 14px var(--cuerpo);padding:12px 20px;border-radius:8px;text-decoration:none}
+.boton:hover{background:var(--rojo-osc)}.boton:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.especificos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.especificos li{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;display:flex;gap:14px}
+.especificos .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--rojo);color:#fff;font:800 14px/28px var(--tit);text-align:center}
+.especificos h3{margin:3px 0 6px;font:700 15px var(--tit);color:var(--oscuro)}
+.especificos p{margin:0}
+.subt{font-size:17px;font-weight:800;margin-top:6px}
+.optimiza{margin:0}
+.optimiza div{display:grid;grid-template-columns:250px 1fr;gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--borde-s)}
+.optimiza div:last-child{border-bottom:0;padding-bottom:2px}
+.optimiza dt{font-weight:700;color:var(--oscuro)}.optimiza dd{margin:0}
+@media (max-width:860px){.especificos{grid-template-columns:1fr}.optimiza div{grid-template-columns:1fr}.objetivo{padding:22px 20px}.objetivo p{font-size:18px}}
+[hidden]{display:none!important}
 /* Celular: cada paso se lee como una ficha, sin desplazarse hacia el lado */
 @media (max-width:860px){
   .tabla{padding:0;background:none;border:0}
@@ -98,9 +117,12 @@ td.ind{color:var(--gris);white-space:nowrap}
 <div class="shell">
   <aside class="lateral">
     <div class="marca"><img src="saac-zero-blanco.png" alt="Acompañamiento Académico y Psicoeducativo SAAC-ZERO, Universidad Autónoma de Chile"></div>
+    <div class="filtros">
+      <button class="nav" data-p="inicio" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></svg>Inicio</button>
+    </div>
     <div class="grupo">Ver los pasos de</div>
     <div class="filtros" role="group" aria-label="Filtrar por perfil">
-      <button class="nav" data-p="todos" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Todos</button>
+      <button class="nav" data-p="todos" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Todos</button>
       <button class="nav" data-p="Administrador" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.500-1.500-8-5-8-10V6z"/></svg>Administrador</button>
       <button class="nav" data-p="Coordinador" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.900M16 3.100a4 4 0 010 7.800"/></svg>Coordinador de sede</button>
       <button class="nav" data-p="Director" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-5h4v5M9 10h.01M15 10h.01"/></svg>Director de carrera</button>
@@ -117,10 +139,35 @@ td.ind{color:var(--gris);white-space:nowrap}
   <main class="principal">
     <div class="franja"><i></i><i></i></div>
     <div class="barra">
-      <div><h1>Proceso de Ayudantías y Tutorías</h1><p>Pasos por perfil · Actualizado el 4 de diciembre de 2026</p></div>
+      <div><h1>Proceso de Ayudantías y Tutorías</h1><p>Objetivos y pasos por perfil · Actualizado el 4 de diciembre de 2026</p></div>
       <div class="sello"><i></i>En proceso</div>
     </div>
     <div class="contenido">
+      <div class="vista" id="v-inicio">
+        <section class="objetivo">
+          <h2>Objetivo general</h2>
+          <p>Fortalecer el acompañamiento académico entre pares mediante una plataforma que integre la gestión de ayudantías y tutorías, y que entregue evidencia oportuna sobre su contribución al aprendizaje, la aprobación y la permanencia de los estudiantes.</p>
+          <a class="boton" href="#todos">Ver el proceso</a>
+        </section>
+        <h2 class="subt">Objetivos específicos</h2>
+        <ol class="especificos">
+          <li><span class="num">1</span><div><h3>Evaluar la contribución</h3><p>Evaluar la contribución de las ayudantías y tutorías a la trayectoria académica de los estudiantes, analizando la relación entre su asistencia y sus resultados de aprobación y permanencia.</p></div></li>
+          <li><span class="num">2</span><div><h3>Acompañar la práctica metodológica</h3><p>Conocer en tiempo real cómo se desarrollan metodológicamente las sesiones, para retroalimentar y mejorar las prácticas de acompañamiento junto al equipo de ayudantes y tutores.</p></div></li>
+          <li><span class="num">3</span><div><h3>Generar evidencia para la acreditación</h3><p>Sistematizar información trazable y comparable por sede, facultad, carrera y periodo, que fortalezca la reportería para los procesos de acreditación y la mejora continua.</p></div></li>
+          <li><span class="num">4</span><div><h3>Optimizar recursos y tiempos</h3><p>Optimizar la distribución de los recursos según las necesidades académicas y reducir el tiempo que los equipos destinan a la gestión de pago, para concentrarlo en el acompañamiento de los estudiantes.</p></div></li>
+        </ol>
+        <section class="card">
+          <h2>Qué se optimiza</h2>
+          <dl class="optimiza">
+            <div><dt>Medición de la contribución</dt><dd>Compara los resultados académicos de quienes asistieron a los apoyos y de quienes no.</dd></div>
+            <div><dt>Seguimiento metodológico</dt><dd>Muestra la planificación, la metodología y la asistencia de cada sesión, junto con los comentarios del ayudante o tutor.</dd></div>
+            <div><dt>Reportería para acreditación</dt><dd>Reúne asistencias, evaluaciones e indicadores en un solo lugar, con descarga en Excel.</dd></div>
+            <div><dt>Uso de los recursos</dt><dd>Asigna secciones por carrera, da prioridad a las asignaturas asociadas al Diagnóstico y paga solo las sesiones con asistencia.</dd></div>
+            <div><dt>Tiempo en la gestión de pago</dt><dd>Calcula lo realizado en el mes, hace una primera revisión de la boleta y reúne los respaldos en un solo archivo.</dd></div>
+          </dl>
+        </section>
+      </div>
+      <div class="vista" id="v-pasos" hidden>
       <section class="card">
         <h2>Cómo leer este flujo</h2>
         <p>Cada paso dice quién actúa, qué hace, en qué pantalla y a quién le llega el resultado. Elige un perfil en el menú para ver solo sus pasos.</p>
@@ -190,6 +237,7 @@ td.ind{color:var(--gris);white-space:nowrap}
       </ul>
     </div>
   </section>
+      </div>
     </div>
   </main>
 </div>
@@ -590,14 +638,29 @@ function pintar(filtro){
 }
 const botones=document.querySelectorAll(".filtros .nav");
 botones.forEach(b=>{
-  const total=PASOS.reduce((t,[,f])=>t+f.filter(x=>esDe(x,b.dataset.p)).length,0);
-  b.insertAdjacentHTML("beforeend",`<span class="cuenta">${total}</span>`);
-  b.addEventListener("click",()=>{
-    botones.forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-    pintar(b.dataset.p);
-  });
+  if(b.dataset.p!=="inicio"){
+    const total=PASOS.reduce((t,[,f])=>t+f.filter(x=>esDe(x,b.dataset.p)).length,0);
+    b.insertAdjacentHTML("beforeend",`<span class="cuenta">${total}</span>`);
+  }
+  b.addEventListener("click",()=>{location.hash=b.dataset.p.toLowerCase();});
 });
-pintar("todos");
+// La dirección recuerda la vista (#inicio, #todos, #coordinador…): sirve para compartirla y para el botón Atrás.
+let perfil="todos";
+function mostrar(){
+  const h=location.hash.slice(1);
+  const b=[...botones].find(x=>x.dataset.p.toLowerCase()===h);
+  const nota=!b&&["cambios","reglas","pendiente"].includes(h)?document.getElementById(h):null;
+  const inicio=!nota&&(!b||b.dataset.p==="inicio");
+  if(b&&!inicio) perfil=b.dataset.p;
+  const activo=inicio?"inicio":perfil;
+  botones.forEach(x=>x.setAttribute("aria-pressed",x.dataset.p===activo?"true":"false"));
+  document.getElementById("v-inicio").hidden=!inicio;
+  document.getElementById("v-pasos").hidden=inicio;
+  if(!inicio) pintar(perfil);
+  if(nota) nota.scrollIntoView(); else scrollTo(0,0);
+}
+addEventListener("hashchange",mostrar);
+mostrar();
 </script>
 </body>
 </html>
