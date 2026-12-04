@@ -47,7 +47,7 @@ h1{font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1.2}
 .card li::marker{color:var(--rojo)}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.s-ok{color:#1A7546;background:#E7F4EC}.s-new{color:#855A00;background:#FBF1D9}
+.s-ok{color:#1A7546;background:#E7F4EC}
 .s-out{color:var(--gris);background:var(--borde-s)}.s-ask{color:var(--rojo-osc);background:var(--rojo-suave)}
 .estado{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .tabla{padding:6px 20px 10px}
@@ -130,7 +130,6 @@ td.ind{color:var(--gris);white-space:nowrap}
     </div>
     <div class="grupo info">Más información</div>
     <div class="enlaces">
-      <a class="nav" href="#cambios"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.700L21 8M21 3v5h-5"/></svg>Qué cambió</a>
       <a class="nav" href="#reglas"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Reglas y definiciones</a>
       <a class="nav" href="#pendiente"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pendiente</a>
     </div>
@@ -173,7 +172,7 @@ td.ind{color:var(--gris);white-space:nowrap}
         <p>Cada paso dice quién actúa, qué hace, en qué pantalla y a quién le llega el resultado. Elige un perfil en el menú para ver solo sus pasos.</p>
         <p><b>Este documento está en proceso:</b> puede cambiar con los comentarios de los equipos. Para comentar un paso, indica su número; es el mismo aunque filtres por perfil.</p>
         <div class="leyenda" aria-label="Estados">
-          <span class="pill s-ok">Funciona hoy</span><span class="pill s-new">Cambió desde el 26 de noviembre</span><span class="pill s-out">Fuera de la plataforma</span><span class="pill s-ask">Pendiente</span>
+          <span class="pill s-ok">Funciona hoy</span><span class="pill s-out">Fuera de la plataforma</span><span class="pill s-ask">Pendiente</span>
         </div>
       </section>
       <section class="card tabla">
@@ -243,7 +242,7 @@ td.ind{color:var(--gris);white-space:nowrap}
 </div>
 
 <script>
-const S={ok:["s-ok","Funciona hoy"],cambio:["s-ok","Funciona hoy"],fuera:["s-out","Fuera de la plataforma"],pend:["s-ask","Pendiente"]};
+const S={ok:["s-ok","Funciona hoy"],fuera:["s-out","Fuera de la plataforma"],pend:["s-ask","Pendiente"]};
 const FASES=[
  [
   "1. Preparación del periodo",
@@ -261,7 +260,7 @@ const FASES=[
     "Crea los perfiles de Coordinador y Director.",
     "Gestión de Perfiles",
     "Cada Director queda ligado a una sola carrera; al desactivarlo, la carrera queda libre. El Coordinador también puede crear Directores de su sede.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -269,7 +268,7 @@ const FASES=[
     "Carga la lista de la Escuela de Ayudantes (Docentia).",
     "Cargas masivas",
     "<span class=arrow>→ Director y Coordinador:</span> ven si la persona está habilitada al elegirla.",
-    "cambio",
+    "ok",
     "5 · 8"
    ],
    [
@@ -290,7 +289,7 @@ const FASES=[
     "Carga el presupuesto total de la sede y asigna a cada carrera sus secciones y sesiones adicionales.",
     "Presupuesto",
     "<span class=arrow>→ Director:</span> ve cuántas secciones y sesiones adicionales tiene, sin montos.",
-    "cambio",
+    "ok",
     "1 · 2"
    ]
   ]
@@ -303,7 +302,7 @@ const FASES=[
     "Asigna primero secciones a las ayudantías prioritarias.",
     "Programación de Ayudantías y Tutorías → Programar",
     "La plataforma reserva secciones para las que faltan y no deja finalizar si alguna queda sin cubrir.",
-    "cambio",
+    "ok",
     "3"
    ],
    [
@@ -311,7 +310,7 @@ const FASES=[
     "Asigna las demás secciones a una asignatura o un nivel y elige a la persona de cada una.",
     "Programación de Ayudantías y Tutorías → Programar",
     "Busca por RUT en la matrícula o escribe los datos. Ve si está habilitada por Docentia.",
-    "cambio",
+    "ok",
     "4"
    ],
    [
@@ -319,7 +318,7 @@ const FASES=[
     "Envía cada propuesta al Coordinador.",
     "Programación de Ayudantías y Tutorías → Programar",
     "<span class=arrow>→ Coordinador:</span> le llega como solicitud, con aviso en el menú. Pueden conversar por escrito en cada sección.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -335,7 +334,7 @@ const FASES=[
     "Descarga los datos de las personas sin habilitación y los envía a Docentia.",
     "Perfiles y programación → Solicitudes del Director",
     "El envío se hace fuera de la plataforma y aquí se marca como enviado. No impide crear el perfil.",
-    "cambio",
+    "ok",
     "8"
    ],
    [
@@ -343,7 +342,7 @@ const FASES=[
     "Finaliza la programación de la carrera.",
     "Programación de Ayudantías y Tutorías → Programar",
     "<span class=arrow>→ Coordinador:</span> recibe el aviso con la fecha. Después, solo el Coordinador puede reabrirla.",
-    "cambio",
+    "ok",
     "6"
    ],
    [
@@ -351,7 +350,7 @@ const FASES=[
     "Solicita aumento: más sesiones para un apoyo o una sección nueva.",
     "Programación de Ayudantías y Tutorías → Solicitar aumento",
     "<span class=arrow>→ Coordinador:</span> aprueba o rechaza; en las sesiones puede aprobar solo una parte. Lo aprobado se suma solo al presupuesto de la carrera.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -359,7 +358,7 @@ const FASES=[
     "Pide reactivar a un ayudante inactivo.",
     "Programación de Ayudantías y Tutorías",
     "<span class=arrow>→ Coordinador:</span> lo recibe en las mismas solicitudes.",
-    "cambio",
+    "ok",
     ""
    ]
   ]
@@ -388,7 +387,7 @@ const FASES=[
     "Hace su primer ingreso y crea su contraseña dentro de 15 días.",
     "Inicio de sesión",
     "Si no entra a tiempo queda inactivo, con su sección reservada. <span class=arrow>→ Coordinador:</span> puede reactivarlo.",
-    "cambio",
+    "ok",
     ""
    ]
   ]
@@ -422,7 +421,7 @@ const FASES=[
     "Programa sus sesiones, presenciales u online, desde hoy hasta 15 días adelante y dentro del periodo.",
     "Crear sesión",
     "Máximo 10 por sección, más las adicionales. <span class=arrow>→ Director y Coordinador:</span> ven la planificación.",
-    "cambio",
+    "ok",
     "9 · 10"
    ],
    [
@@ -443,7 +442,7 @@ const FASES=[
     "El día de la sesión proyecta el QR junto con la planificación y los nombres de quienes van llegando.",
     "Sesiones creadas",
     "<span class=arrow>→ Estudiantes:</span> marcan su asistencia desde el celular. Puede hacerlo cualquier matriculado en la sede; si es de otra carrera o jornada, queda señalado.",
-    "cambio",
+    "ok",
     "11"
    ],
    [
@@ -451,16 +450,16 @@ const FASES=[
     "Si quiere, guarda la asistencia, comenta la sesión o corrige la planificación.",
     "Sesiones creadas → pantalla del QR",
     "Es opcional: la asistencia vale igual. <span class=arrow>→ Director, Coordinador y Administrador:</span> ven el comentario.",
-    "cambio",
+    "ok",
     ""
    ],
-   ["Ayudante", "Si el QR falla, ingresa los RUT a mano y explica el motivo.", "Sesiones creadas", "<span class=arrow>→ Coordinador:</span> le llega para revisar. <span class=arrow>→ Director:</span> lo ve, solo como consulta.", "cambio", ""],
-  ["Coordinador", "Aprueba o rechaza la asistencia ingresada a mano.", "Gestión de Pagos", "<span class=arrow>→ Ayudante:</span> ve la respuesta y el motivo si se rechaza. Mientras esté pendiente no puede subir su boleta.", "cambio", ""],   [
+   ["Ayudante", "Si el QR falla, ingresa los RUT a mano y explica el motivo.", "Sesiones creadas", "<span class=arrow>→ Coordinador:</span> le llega para revisar. <span class=arrow>→ Director:</span> lo ve, solo como consulta.", "ok", ""],
+  ["Coordinador", "Aprueba o rechaza la asistencia ingresada a mano.", "Gestión de Pagos", "<span class=arrow>→ Ayudante:</span> ve la respuesta y el motivo si se rechaza. Mientras esté pendiente no puede subir su boleta.", "ok", ""],   [
     "Plataforma",
     "Al terminar la hora, la sesión con al menos un asistente queda realizada.",
     "Automático",
     "Sin asistentes queda como «Sin asistencia» y no se paga.",
-    "cambio",
+    "ok",
     "12 · 13"
    ],
    [
@@ -476,7 +475,7 @@ const FASES=[
     "En las sesiones online, agrega el enlace a la grabación.",
     "Sesiones creadas",
     "Sin el enlace no puede subir la boleta del mes.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -492,7 +491,7 @@ const FASES=[
     "Monitorea las sesiones y las ayudantías prioritarias de su sede.",
     "Sesiones Realizadas · Indicadores",
     "Solo consulta.",
-    "cambio",
+    "ok",
     ""
    ]
   ]
@@ -505,7 +504,7 @@ const FASES=[
     "El día 1 de cada mes calcula lo realizado el mes anterior.",
     "Automático",
     "<span class=arrow>→ Ayudante:</span> ve sus horas y la glosa para su boleta.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -513,7 +512,7 @@ const FASES=[
     "Sube su boleta de honorarios: una por mes, en PDF del SII.",
     "Mis pagos",
     "Plazo: los 5 primeros días hábiles. La plataforma la revisa sola; si la rechaza, muestra el motivo.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -521,7 +520,7 @@ const FASES=[
     "Valida el mes cuando todo su equipo subió la boleta.",
     "Validación de sesiones",
     "Vencido el plazo puede validar igual: quien no subió su boleta pasa al mes siguiente.",
-    "cambio",
+    "ok",
     "14"
    ],
    [
@@ -529,7 +528,7 @@ const FASES=[
     "Revisa las boletas que la plataforma no pudo aprobar sola.",
     "Gestión de Pagos",
     "<span class=arrow>→ Ayudante:</span> ve si fue aprobada o el motivo del rechazo.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -537,7 +536,7 @@ const FASES=[
     "Descarga el mes en un solo archivo, con la boleta y el respaldo en PDF de cada ayudante.",
     "Gestión de Pagos",
     "El respaldo incluye la validación del Director, las sesiones y los participantes con RUT parcial.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -558,7 +557,7 @@ const FASES=[
     "Responde su autoevaluación al llegar a la 7ª sesión realizada de cada asignatura o nivel.",
     "Autoevaluación",
     "<span class=arrow>→ Director, Coordinador y Administrador:</span> ven las respuestas.",
-    "cambio",
+    "ok",
     "15"
    ],
    [
@@ -595,7 +594,7 @@ const FASES=[
     "Revisa sesiones, indicadores, presupuesto y evaluaciones de todas las sedes.",
     "Inicio · Sesiones Realizadas · Indicadores · Presupuesto · Evaluaciones",
     "Al pinchar un gráfico ve el detalle que hay detrás.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -603,7 +602,7 @@ const FASES=[
     "Compara los resultados académicos de quienes asistieron a los apoyos y de quienes no.",
     "Contribución",
     "Por sede, facultad, carrera, jornada y asignatura. Usa las notas cargadas en Cargas masivas.",
-    "cambio",
+    "ok",
     ""
    ],
    [
@@ -611,7 +610,7 @@ const FASES=[
     "Descarga en Excel el histórico de asistencias y las respuestas de las evaluaciones.",
     "Sesiones Realizadas · Evaluaciones",
     "Cada descarga queda registrada en Auditoría.",
-    "cambio",
+    "ok",
     ""
    ]
   ]
@@ -631,7 +630,7 @@ function pintar(filtro){
     html+=`<tr class="fase"><td colspan="7"><b>Fase ${nf}</b>${tf}</td></tr>`;
     for(const [n,p,a,d,i,s,ind] of vis){
       const [c,t]=S[s];
-      html+=`<tr class="paso"><td class="n">${n}</td><td class="perfil">${p}</td><td class="accion">${a}</td><td class="donde" data-t="Dónde">${d}</td><td>${i}</td><td><div class="estado"><span class="pill ${c}">${t}</span>${s==="cambio"?`<span class="pill s-new">Cambió</span>`:""}</div></td><td class="ind"${ind?` data-t="Indicador"`:""}>${ind}</td></tr>`;
+      html+=`<tr class="paso"><td class="n">${n}</td><td class="perfil">${p}</td><td class="accion">${a}</td><td class="donde" data-t="Dónde">${d}</td><td>${i}</td><td><div class="estado"><span class="pill ${c}">${t}</span></div></td><td class="ind"${ind?` data-t="Indicador"`:""}>${ind}</td></tr>`;
     }
   }
   tb.innerHTML=html;
@@ -649,7 +648,7 @@ let perfil="todos";
 function mostrar(){
   const h=location.hash.slice(1);
   const b=[...botones].find(x=>x.dataset.p.toLowerCase()===h);
-  const nota=!b&&["cambios","reglas","pendiente"].includes(h)?document.getElementById(h):null;
+  const nota=!b&&["reglas","pendiente"].includes(h)?document.getElementById(h):null;
   const inicio=!nota&&(!b||b.dataset.p==="inicio");
   if(b&&!inicio) perfil=b.dataset.p;
   const activo=inicio?"inicio":perfil;
