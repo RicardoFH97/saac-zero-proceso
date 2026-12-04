@@ -97,7 +97,7 @@ td.ind{font-size:.82rem;color:var(--muted)}
       <ul>
         <li><b>Cambió el orden del pago:</b> ahora el ayudante sube primero su boleta y después el Director valida el mes.</li>
         <li><b>Las sesiones ya no se cierran a mano:</b> al terminar, si hubo asistentes, quedan realizadas solas.</li>
-        <li><b>La asistencia ingresada a mano la revisa el Director,</b> no el Coordinador.</li>
+        <li><b>Asistencia ingresada a mano:</b> la sigue revisando el Coordinador; ahora el ayudante debe explicar el motivo y no puede subir su boleta hasta que esté revisada.</li>
         <li><b>El Director puede solicitar aumento</b> de sesiones o una sección nueva.</li>
         <li><b>Se eliminó el perfil Decano.</b></li>
         <li><b>El Administrador</b> tiene Contribución (asistencia y resultados académicos) y descarga de datos en Excel.</li>
@@ -360,15 +360,8 @@ const FASES=[
     "cambio",
     ""
    ],
-   [
-    "Ayudante",
-    "Si el QR falla, ingresa los RUT a mano.",
-    "Sesiones creadas",
-    "<span class=arrow>→ Director:</span> aprueba o rechaza. Mientras esté pendiente, el ayudante no puede subir su boleta.",
-    "cambio",
-    ""
-   ],
-   [
+   ["Ayudante", "Si el QR falla, ingresa los RUT a mano y explica el motivo.", "Sesiones creadas", "<span class=arrow>→ Coordinador:</span> le llega para revisar. <span class=arrow>→ Director:</span> lo ve, solo como consulta.", "cambio", ""],
+  ["Coordinador", "Aprueba o rechaza la asistencia ingresada a mano.", "Gestión de Pagos", "<span class=arrow>→ Ayudante:</span> ve la respuesta y el motivo si se rechaza. Mientras esté pendiente no puede subir su boleta.", "cambio", ""],   [
     "Plataforma",
     "Al terminar la hora, la sesión con al menos un asistente queda realizada.",
     "Automático",
